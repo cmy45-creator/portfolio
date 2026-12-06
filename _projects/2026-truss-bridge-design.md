@@ -80,10 +80,10 @@ Joints along the bottom chord are labeled L0–L6 and joints along the top chord
 
 **Sample hand calculation, joint L0.** Joint L0 carries a downward load of 1.27 kN, the reaction A<sub>y</sub> = 7.67 kN, the end post L0–U1 at 45°, and the bottom chord L0–L1:
 
-```
-ΣFy = 0:  F(L0-U1)·sin45° + 7.67 − 1.27 = 0   →  F(L0-U1) = −9.04 kN  (compression)
-ΣFx = 0:  F(L0-L1) + F(L0-U1)·cos45° = 0       →  F(L0-L1) = +6.39 kN  (tension)
-```
+<p style="text-align:center;">
+ΣF<sub>y</sub> = 0: F<sub>L0–U1</sub>·sin45° + 7.67 − 1.27 = 0 → <strong>F<sub>L0–U1</sub> = −9.04 kN (C)</strong><br>
+ΣF<sub>x</sub> = 0: F<sub>L0–L1</sub> + F<sub>L0–U1</sub>·cos45° = 0 → <strong>F<sub>L0–L1</sub> = +6.39 kN (T)</strong>
+</p>
 
 These match the computer solution in the table below, which I used as a check on the code. I also cut a section through the middle panel to check the top-chord force: the bending moment at L3 divided by the 2 m depth gives about 11.5 kN of compression in U2–U3, which matches as well.
 
@@ -159,9 +159,7 @@ The two metals have almost exactly the same stiffness-to-weight ratio, but alumi
 
 To find the vertical deflection at joint L3 (midspan, where it is largest), I applied a **1 kN virtual load downward at L3** and found the resulting internal member forces *f*. By virtual work:
 
-```
-1 · Δ = Σ (F · f · L) / (A · E)
-```
+<p style="text-align:center; font-size:1.25rem;"><strong>1 · Δ = Σ (F · f · L) / (A · E)</strong></p>
 
 where *F* is the real member force (with self-weight), *f* is the member force caused by the unit load, and A and E are each member's area and modulus.
 
