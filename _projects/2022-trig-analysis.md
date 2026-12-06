@@ -1,15 +1,13 @@
+---
 layout: project
-
 title: Lightweight Pedestrian Truss Bridge
-
 description: Designing a 12 m aluminum Pratt truss footbridge for a 30 kN pedestrian load at minimum weight
-
 technologies:
   - Truss analysis
   - Python
   - Unit-load method
 featured: true
-image: /assets/images/truss-bridge/hero.png
+image: /assets/images/hero.png
 imagealt: Elevation of a six-panel Pratt truss on pin and roller supports, with tension members in blue and compression members in red
 ---
 
@@ -50,13 +48,13 @@ Assumptions:
 
 I compared the three classic flat-chord bridge trusses. All three are statically determinate (m = 2j − 3) and symmetric about midspan.
 
-![Line sketches of Pratt, Howe and Warren trusses, each with six panels on pin and roller supports]({{ "/assets/images/truss-bridge/concepts.png" | relative_url }})
+![Line sketches of Pratt, Howe and Warren trusses, each with six panels on pin and roller supports]({{ "/assets/images/concepts.png" | relative_url }})
 
 Before calculating anything, I expected the **Pratt** to win. Under gravity load it puts its long diagonals in **tension** and its short verticals in **compression**. The Howe does the opposite. Buckling capacity drops with 1/L², so a design that puts the long members in compression pays a large weight penalty. The Warren has no verticals, but each of its compression diagonals is long.
 
-Rather than pick by intuition alone, I wrote a Python script ([truss.py]({{ "/assets/files/truss-bridge/truss.py" | relative_url }})) that solves any planar pin-jointed truss with the direct stiffness method. It then gives every member the lightest tube from a catalog of standard 6061-T6 and A500 round tubes that meets all the checks above. I ran **36 candidate designs**: 3 truss types × 3 heights (2.0, 2.5, 3.0 m) × 2 panel counts (4, 6) × 2 materials. Each candidate used one tube size per member type (top chord, bottom chord, end posts, verticals, diagonals) so it could realistically be built.
+Rather than pick by intuition alone, I wrote a Python script ([truss.py]({{ "/assets/truss.py" | relative_url }})) that solves any planar pin-jointed truss with the direct stiffness method. It then gives every member the lightest tube from a catalog of standard 6061-T6 and A500 round tubes that meets all the checks above. I ran **36 candidate designs**: 3 truss types × 3 heights (2.0, 2.5, 3.0 m) × 2 panel counts (4, 6) × 2 materials. Each candidate used one tube size per member type (top chord, bottom chord, end posts, verticals, diagonals) so it could realistically be built.
 
-![Two line charts of total truss mass against height for Pratt, Howe and Warren trusses with 4 and 6 panels, in aluminum and in steel. Six-panel Pratt at 2.0 m is lightest in both materials.]({{ "/assets/images/truss-bridge/study.png" | relative_url }})
+![Two line charts of total truss mass against height for Pratt, Howe and Warren trusses with 4 and 6 panels, in aluminum and in steel. Six-panel Pratt at 2.0 m is lightest in both materials.]({{ "/assets/images/study.png" | relative_url }})
 
 What the study showed:
 
@@ -66,13 +64,13 @@ What the study showed:
 
 ## Dimensioned engineering drawing
 
-![Dimensioned elevation of the final six-panel Pratt truss: 12 000 mm span, 2000 mm panels, 2000 mm height. Joints are labeled L0–L6 on the bottom and U1–U5 on the top, with a member section table and a 2000 mm wide cross-section.]({{ "/assets/images/truss-bridge/drawing.png" | relative_url }})
+![Dimensioned elevation of the final six-panel Pratt truss: 12 000 mm span, 2000 mm panels, 2000 mm height. Joints are labeled L0–L6 on the bottom and U1–U5 on the top, with a member section table and a 2000 mm wide cross-section.]({{ "/assets/images/drawing.png" | relative_url }})
 
 Joints along the bottom chord are labeled L0–L6 and joints along the top chord U1–U5. The bridge uses two identical trusses spaced 2.0 m apart, connected by floor beams at every bottom panel point.
 
 ## Free-body diagrams
 
-![Free-body diagram of one truss showing the joint loads at L0 through L6 and support reactions Ax = 0, Ay = 7.67 kN, Gy = 7.67 kN]({{ "/assets/images/truss-bridge/fbd.png" | relative_url }})
+![Free-body diagram of one truss showing the joint loads at L0 through L6 and support reactions Ax = 0, Ay = 7.67 kN, Gy = 7.67 kN]({{ "/assets/images/fbd.png" | relative_url }})
 
 **Support reactions** for one truss, including self-weight:
 
@@ -91,7 +89,7 @@ These match the computer solution in the table below, which I used as a check on
 
 ## Complete member-force analysis
 
-![Truss with every member colored by force type, blue for tension and red for compression, with line thickness scaled by force and each member labeled with its force in kN. The top chord carries up to 11.51 kN compression and the bottom chord up to 10.23 kN tension.]({{ "/assets/images/truss-bridge/member-forces.png" | relative_url }})
+![Truss with every member colored by force type, blue for tension and red for compression, with line thickness scaled by force and each member labeled with its force in kN. The top chord carries up to 11.51 kN compression and the bottom chord up to 10.23 kN tension.]({{ "/assets/images/member-forces.png" | relative_url }})
 
 Results for the final design, including self-weight. All 21 members are listed (T = tension, C = compression); the forces are symmetric about U3–L3. **Bold** values are the smallest factors of safety.
 
@@ -199,7 +197,7 @@ The direct stiffness solution gives the same result (14.44 mm), which serves as 
 - **The bottom chord contributes about 54% of the deflection.** It has the smallest area and carries large forces in both the real and virtual load cases, so it is the place to add material if the bridge ever needs to be stiffer.
 - **L1–U1, L5–U5 and U3–L3 contribute nothing.** Their virtual force *f* is zero (or their real force is), so they do not affect the deflection at L3.
 
-![The undeformed truss in gray and the deformed shape in blue, magnified 40 times. The maximum deflection is 14.4 mm at L3.]({{ "/assets/images/truss-bridge/deflection.png" | relative_url }})
+![The undeformed truss in gray and the deformed shape in blue, magnified 40 times. The maximum deflection is 14.4 mm at L3.]({{ "/assets/images/deflection.png" | relative_url }})
 
 ## Total structural mass
 
@@ -220,7 +218,7 @@ These figures do not include the deck, floor beams, gusset plates, or bolts (see
 | 4 | Lower to H = 2.0 m, 6 panels | 132 | 6.9 | -33% |
 | 5 | Change material to 6061-T6 aluminum **(final)** | 69 | 14.4 | -48% |
 
-![Horizontal bar chart of total mass for the five design iterations, falling from 400 kg to 69 kg]({{ "/assets/images/truss-bridge/iterations.png" | relative_url }})
+![Horizontal bar chart of total mass for the five design iterations, falling from 400 kg to 69 kg]({{ "/assets/images/iterations.png" | relative_url }})
 
 1. **One section everywhere** is the simplest to build, but every member is as large as the worst-case member needs, which wastes material.
 2. **Grouping sections by member type** cut the mass by 41%, the largest gain that did not involve changing the geometry or material.
@@ -235,7 +233,7 @@ These figures do not include the deck, floor beams, gusset plates, or bolts (see
 
 ## Final design and engineering recommendations
 
-![Final six-panel aluminum Pratt truss, colored blue for tension and red for compression]({{ "/assets/images/truss-bridge/hero.png" | relative_url }})
+![Final six-panel aluminum Pratt truss, colored blue for tension and red for compression]({{ "/assets/images/hero.png" | relative_url }})
 
 **Final design:** two identical six-panel Pratt trusses, 12 m long and 2.0 m deep, spaced 2.0 m apart, built from 6061-T6 aluminum round tube in three sizes (2.50" × 0.120", 1.00" × 0.065", and 1.25" × 0.065").
 **Total mass 68.6 kg · minimum FS 2.29 · midspan deflection 14.4 mm.**
@@ -250,7 +248,7 @@ Recommendations before the design goes to construction:
 
 ## Analysis code
 
-All the numbers on this page were produced by a single script: [truss.py]({{ "/assets/files/truss-bridge/truss.py" | relative_url }}). The core of the unit-load calculation is:
+All the numbers on this page were produced by a single script: [truss.py]({{ "/assets/truss.py" | relative_url }}). The core of the unit-load calculation is:
 
 ```python
 def unit_load(d, node):
