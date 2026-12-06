@@ -39,8 +39,8 @@ Assumptions:
 - **Self-weight.** Each member's weight (ρ·g·A·L) is split in half and applied to its two end joints. Because the member sizes depend on the forces and the forces depend on the member weights, I repeated the sizing until it converged.
 - **Members** are straight and two-force, joined by frictionless pins, and loaded only at the joints. Self-weight bending of individual members is neglected.
 - **Factor of safety (FS = 2.0)** is applied to both failure modes:
-  - yielding: FS = σ<sub>y</sub>·A / |F|
-  - Euler buckling of compression members (pinned ends, K = 1): FS = P<sub>cr</sub> / |F|, with P<sub>cr</sub> = π²EI / L²
+  - yielding: FS = σ<sub>y</sub>·A / &#124;F&#124;
+  - Euler buckling of compression members (pinned ends, K = 1): FS = P<sub>cr</sub> / &#124;F&#124;, with P<sub>cr</sub> = π²EI / L²
 - **Practical limits** beyond the course requirements: L/r ≤ 200 for compression and L/r ≤ 300 for tension members (common steel-design guidance, so that tension members are not floppy), and D/t ≤ 30 so that thin tube walls do not wrinkle locally before the tube buckles as a whole.
 - **Out-of-plane behavior** (lateral bracing, wind) is outside the planar analysis. It is addressed in the recommendations.
 
