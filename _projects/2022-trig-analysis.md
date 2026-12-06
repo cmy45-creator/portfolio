@@ -1,6 +1,9 @@
 layout: project
+
 title: Lightweight Pedestrian Truss Bridge
+
 description: Designing a 12 m aluminum Pratt truss footbridge for a 30 kN pedestrian load at minimum weight
+
 technologies:
   - Truss analysis
   - Python
