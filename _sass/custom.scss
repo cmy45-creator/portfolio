@@ -45,7 +45,7 @@ $font-head: 'Cinzel', Georgia, 'Times New Roman', serif;
 $font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 // The width of the reading column. Widen it here if you want longer lines.
-$measure: 40rem;
+$measure: 48rem;
 // The width of the picture galleries, which are allowed to be wider.
 $wide: 1080px;
 // The CV is scanned rather than read straight through, so it sits between the
@@ -135,7 +135,7 @@ main th, main td {
   text-align: left;
   padding: $s-1 $s-2 $s-1 0;
   border-bottom: 1px solid $line;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 main th { font-weight: 600; }
