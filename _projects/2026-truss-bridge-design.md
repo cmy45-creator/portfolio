@@ -18,15 +18,15 @@ imagealt: Elevation of a six-panel Pratt truss on pin and roller supports, with 
 The Ithaca community needs a lightweight pedestrian bridge to cross a 12 m gorge. I designed the two main trusses as planar, pin-jointed **Pratt trusses that are 2.0 m deep with six 2 m panels**, built from **6061-T6 aluminum round tube** in three sizes. The design carries the full 30 kN pedestrian load plus its own weight with a **minimum factor of safety of 2.29** (buckling of the compression verticals L2–U2 and L4–U4). Midspan deflection is **14.4 mm**, against a 25 mm limit. The two trusses together weigh **68.6 kg**, down from 400 kg for my first concept.
 
 | Requirement | Specification | This design | Status |
-|---|---|---|:-:|
-| Span | 12 m | 12.0 m | ✅ |
-| Truss height | 2.0–3.0 m | 2.0 m | ✅ |
-| Bridge width | 2.0 m | 2.0 m (truss spacing) | ✅ |
-| Total vertical load | 30 kN, uniform | 15 kN per truss + self-weight | ✅ |
-| Minimum factor of safety | 2.0 | 2.29 (governing member) | ✅ |
-| Maximum vertical deflection | 25 mm | 14.4 mm | ✅ |
-| Supports | Pin and roller | Pin at L0, roller at L6 | ✅ |
-| Configuration | Planar, pin-jointed, rigid, symmetric | m = 21, j = 12, m = 2j − 3 | ✅ |
+|---|---|---|:--:|
+| Span | 12 m | 12.0 m | True |
+| Truss height | 2.0–3.0 m | 2.0 m | True |
+| Bridge width | 2.0 m | 2.0 m (truss spacing) | True |
+| Total vertical load | 30 kN, uniform | 15 kN per truss + self-weight | True |
+| Minimum factor of safety | 2.0 | 2.29 (governing member) | True |
+| Maximum vertical deflection | 25 mm | 14.4 mm | True |
+| Supports | Pin and roller | Pin at L0, roller at L6 | True |
+| Configuration | Planar, pin-jointed, rigid, symmetric | m = 21, j = 12, m = 2j − 3 | True |
 | **Structural mass (both trusses)** | Minimize | **68.6 kg** | — |
 
 ## Design objectives and assumptions
@@ -188,7 +188,7 @@ where *F* is the real member force (with self-weight), *f* is the member force c
 | U2–L3 | 2.828 | 156.1 | +1.81 | +0.707 | 0.336 |
 | **Sum** | | | | | **14.43** |
 
-**Δ<sub>L3</sub> = 14.43 mm < 25 mm ✅**
+**Δ<sub>L3</sub> = 14.43 mm < 25 mm **
 
 The direct stiffness solution gives the same result (14.44 mm), which serves as an independent check. Two patterns stand out:
 
